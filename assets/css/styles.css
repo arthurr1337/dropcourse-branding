@@ -184,10 +184,11 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,74,170,.25) 0%, rgba(2,74,170,0) 45%, rgba(0,30,80,.25) 100%); pointer-events: none; }
 .cover > * { position: relative; z-index: 1; }
-/* One line, sized to the cover's width ("Brand guidelines" ≈ 6.93em wide in Geist at −4.5% tracking) */
+/* One line, 120px, directly under the logo.
+   Scales down only when the cover is too narrow for 120px ("Brand guidelines" ≈ 6.93em wide). */
 .cover h1 {
-  font-size: min(14cqw, 220px); line-height: 1; letter-spacing: -0.045em; font-weight: 400;
-  white-space: nowrap; margin: auto 0;
+  font-size: min(120px, 14cqw); line-height: 1; letter-spacing: -0.045em; font-weight: 400;
+  white-space: nowrap; margin: 40px 0 0;
 }
 
 /* ---------- Grids & cards ---------- */
