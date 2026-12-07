@@ -28,7 +28,7 @@
   --cloud: #f1f1f1;
   --mist: #e6e6e6;
   --snow: #f7f7f7;
-  /* Sky palette (sampled from imagery, draft) */
+  /* Sky palette (sampled from imagery, proposal) */
   --zenith: #026ae2;
   --sky: #3f8ee2;
   --haze: #a5cdf6;
@@ -108,7 +108,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 }
 .nav__items a:hover { background: var(--snow); }
 .nav__items a.is-active { color: var(--zenith); border-left-color: var(--zenith); background: #f2f7fe; }
-.nav__draft { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #8a5a00; background: #fff1cc; border-radius: 4px; padding: 1px 5px; }
+.tag-proposal { font-size: 9.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #004cff; background: #e6eeff; border-radius: 4px; padding: 1px 5px; }
 
 .sidebar__actions { padding: 14px 16px 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 .btn {
@@ -152,11 +152,11 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .section__head { margin-bottom: 18px; }
 .section__head p { color: var(--ink-60); margin: 0; }
 
-.draft {
+.proposal {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
-  padding: 8px 12px; border-radius: 10px; background: #fff7e0; color: #6b4700; font-size: var(--text-body); border: 1px solid #f5dd9b;
+  padding: 8px 12px; border-radius: 10px; background: #f0f5ff; color: #004cff; font-size: var(--text-body); border: 1px solid #c9d8ff;
 }
-.draft strong { font-weight: 600; }
+.proposal strong { font-weight: 600; }
 
 .banner {
   height: 300px; display: grid; place-items: center;

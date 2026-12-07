@@ -17,7 +17,7 @@ tools/                  logo generator (not deployed)
 ## Editing
 
 - **Change copy:** edit the text inside the page's `<section>` in `index.html`.
-- **Add a page:** copy a `<section class="page">` block and give it a unique `id`, `data-group` and `data-title`. The menu updates automatically. Add `data-draft` to show a Draft tag in the menu.
+- **Add a page:** copy a `<section class="page">` block and give it a unique `id`, `data-group` and `data-title`. The menu updates automatically. Add `data-proposal` to show a Proposal tag in the menu.
 - **Change a colour:** edit `data-hex` on the swatch. RGB, CMYK and contrast are calculated from it.
 - **Regenerate logos:** `python3 tools/make_logos.py` (needs `rsvg-convert`).
 

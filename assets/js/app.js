@@ -37,10 +37,10 @@
       const a = document.createElement("a");
       a.href = "#" + p.dataset.id;
       a.textContent = p.dataset.title;
-      if (p.dataset.draft !== undefined) {
+      if (p.dataset.proposal !== undefined) {
         const d = document.createElement("span");
-        d.className = "nav__draft";
-        d.textContent = "Draft";
+        d.className = "tag-proposal";
+        d.textContent = "Proposal";
         a.appendChild(d);
       }
       li.appendChild(a);
