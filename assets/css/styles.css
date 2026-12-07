@@ -376,6 +376,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .ui-stage { border-radius: var(--radius); padding: 40px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .ui-stage--sky { background: var(--img-sky) center/cover, var(--zenith); }
 .ui-stage--light { background: var(--snow); }
+.ui-stage--cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 24px; }
+.ui-stage--cards .dc-card { width: auto; }
 /* Primary button, "Royal Blue" (Framer component). Gradient stops are registered
    so the hover change can animate. */
 @property --btn-a { syntax: "<color>"; inherits: false; initial-value: #208de8; }
@@ -454,6 +456,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+  .ui-stage--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .glance { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .grid--4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -470,6 +473,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   .swatches { grid-template-columns: 1fr; }
   .specimen__row, .scale__row { grid-template-columns: 1fr; }
   .glance { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ui-stage--cards { grid-template-columns: 1fr; padding: 16px; }
   .btn-anatomy__frame { zoom: .62; margin-right: 40px; }
   .specs th { width: 110px; }
   .cover { padding: 28px 22px; }
