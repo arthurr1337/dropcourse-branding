@@ -213,12 +213,15 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .tile--ink { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .tile--blue { background: var(--brand-gradient); color: var(--white); border-color: transparent; }
 .tile--zenith { background: var(--zenith); color: var(--white); border-color: transparent; }
-.tile--sky { background: var(--img-sky) center/cover, var(--zenith); color: var(--white); border-color: transparent; }
-.tile--peaks { background: var(--img-peaks) center 45%/cover, var(--sky); color: var(--white); border-color: transparent; }
+.tile--sky { background: var(--img-sky) center/cover no-repeat border-box, var(--zenith); color: var(--white); border-color: transparent; }
+.tile--peaks { background: var(--img-peaks) center 45%/cover no-repeat border-box, var(--sky); color: var(--white); border-color: transparent; }
 
 .glance { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-top: 8px; }
 .glance > div { border-radius: var(--radius); padding: 14px; min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); }
 .glance span { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; }
+.glance > .glance__img { position: relative; overflow: hidden; border: 0; background: var(--sky); color: var(--white); }
+.glance__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.glance__img span { position: relative; }
 
 /* ---------- Logo specs ---------- */
 .clearspace { background: var(--snow); border-radius: var(--radius); padding: 48px; display: grid; place-items: center; }
