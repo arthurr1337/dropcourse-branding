@@ -133,7 +133,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 /* Pages whose last block should stretch down to Previous/Next (e.g. the colour proportion bar) */
 .page.page--fill.is-active { display: flex; flex-direction: column; }
 .page--fill .page__inner { flex: 1; display: flex; flex-direction: column; }
-.page--fill .lede { margin-bottom: 0; }
+.page.page--fill .lede { margin-bottom: 0; }
 .page--fill .section:last-child { flex: 1; display: flex; flex-direction: column; }
 .page--fill .section:last-child > :last-child { flex: 1; min-height: 120px; }
 
@@ -146,7 +146,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   letter-spacing: .06em; text-transform: uppercase; color: var(--zenith); margin: 0 0 12px;
 }
 .page h1 { font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 18px; }
-.lede { font-size: var(--text-body); line-height: 1.55; max-width: var(--text-w); margin: 0 0 28px; }
+.page .lede { font-size: var(--text-body); line-height: 1.55; max-width: var(--text-w); margin: 0 0 24px; }
 .page h2 { font-size: 22px; letter-spacing: -0.01em; font-weight: 400; margin: 0 0 6px; }
 .page h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
 .page p { margin: 0 0 14px; max-width: var(--text-w); }
