@@ -202,7 +202,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   white-space: nowrap; margin: 40px 0 0;
   margin-left: -0.078em; /* cancels the B's built-in side bearing so it lines up with the logo */
 }
-.cover__credit { font-size: var(--text-body); line-height: 1.55; margin: 24px 0 0; }
+.cover .cover__credit { font-size: var(--text-body); line-height: 1.55; margin: 40px 0 0; }
 
 /* ---------- Grids & cards ---------- */
 .grid { display: grid; gap: 16px; }
