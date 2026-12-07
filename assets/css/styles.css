@@ -163,7 +163,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   background: var(--img-sky) center/cover no-repeat, var(--zenith);
   position: relative; overflow: hidden;
 }
-.banner--peaks { background-image: var(--img-peaks); background-position: center 40%; }
+/* Hero painting anchored to the top so the logo sits on open sky */
+.banner--hero { background-image: var(--img-hero); background-position: center top; }
 .banner img { width: min(360px, 60%); height: auto; filter: drop-shadow(0 2px 12px rgba(0,40,120,.25)); }
 .banner--ink { background: var(--ink); }
 
