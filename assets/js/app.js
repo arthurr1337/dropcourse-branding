@@ -66,14 +66,15 @@
     pager.innerHTML = "";
     pager.hidden = target.dataset.id === "cover";
     if (prev) pager.appendChild(pagerLink(prev, "← Previous"));
-    if (next) pager.appendChild(pagerLink(next, "Next →"));
+    if (next) pager.appendChild(pagerLink(next, "Next →", "pager__next"));
     document.title = (target.dataset.id === "cover" ? "" : target.dataset.title + " · ") + "DropCourse brand guidelines";
     window.scrollTo(0, 0);
     sidebar.classList.remove("is-open");
   }
 
-  function pagerLink(p, label) {
+  function pagerLink(p, label, cls) {
     const a = document.createElement("a");
+    if (cls) a.className = cls;
     a.href = "#" + p.dataset.id;
     a.innerHTML = "<span>" + label + "</span><strong></strong>";
     a.querySelector("strong").textContent = p.dataset.id === "cover" ? "Cover" : p.dataset.title;
