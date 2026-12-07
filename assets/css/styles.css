@@ -190,6 +190,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   font-size: min(120px, 14cqw); line-height: 1; letter-spacing: -0.045em; font-weight: 400;
   white-space: nowrap; margin: 40px 0 0;
 }
+.cover__credit { font-size: 15px; line-height: 1.55; margin: 24px 0 0; }
 
 /* ---------- Grids & cards ---------- */
 .grid { display: grid; gap: 16px; }
