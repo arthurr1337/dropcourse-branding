@@ -354,6 +354,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .img-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
 .img-grid img.tall { aspect-ratio: 9/16; }
 .img-grid figcaption { font-size: 12.5px; color: var(--ink-60); margin-top: 8px; }
+.img-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.img-columns figure { margin: 0; display: grid; gap: 12px; align-content: start; }
+.img-columns img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
+.img-columns figcaption { font-size: 12.5px; color: var(--ink-60); margin-top: -4px; }
 .img-wide { width: 100%; aspect-ratio: 21/9; max-height: 520px; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
 .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .rules li { padding-left: 22px; position: relative; font-size: var(--text-body); }
@@ -408,7 +412,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   .page__inner, .pager { padding-left: 22px; padding-right: 22px; }
   .page__inner { padding-top: 32px; }
   .page h1 { font-size: 34px; }
-  .grid--2, .grid--3, .grid--4, .img-grid, .contrast, .pillars, .swatches--3 { grid-template-columns: 1fr; }
+  .grid--2, .grid--3, .grid--4, .img-grid, .img-columns, .contrast, .pillars, .swatches--3 { grid-template-columns: 1fr; }
   .swatches { grid-template-columns: 1fr; }
   .specimen__row, .scale__row { grid-template-columns: 1fr; }
   .glance { grid-template-columns: repeat(2, minmax(0,1fr)); }
