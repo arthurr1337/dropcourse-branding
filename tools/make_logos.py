@@ -37,7 +37,7 @@ def svg(viewbox, paths, fill_override, title, extra=""):
 
 def app_icon(mark_paths, size=512):
     r = size * 0.225
-    mw = size * 0.56
+    mw = size * 0.68   # cap width as a share of the icon
     s = mw / MARK_W
     mh = MARK_H * s
     x, y = (size - mw) / 2, (size - mh) / 2 + size * 0.01

@@ -251,7 +251,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .icons-row--light { background: var(--snow); }
 .icons-row--dark { background: #0b0b0c; color: #ccc; }
 .avatar { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; }
-.avatar img { width: 54%; }
+.avatar img { width: 66%; }
 
 .lockup { display: flex; align-items: center; gap: 22px; }
 .lockup__divider { width: 1px; align-self: stretch; background: currentColor; opacity: .35; }
