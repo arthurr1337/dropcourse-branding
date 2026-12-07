@@ -130,7 +130,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .topbar button { border: 0; background: none; padding: 6px; font-size: 20px; line-height: 1; }
 .topbar img { height: 18px; }
 
-.main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
+/* Column layout so Previous/Next sits at the bottom of the window on short pages */
+.main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.page.is-active { flex: 1 0 auto; }
 
 /* ---------- Pages ---------- */
 .page { display: none; }
@@ -175,6 +177,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   padding: 24px 56px 64px;
   display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 0;
 }
+.pager[hidden] { display: none; }
 .pager a { text-decoration: none; display: grid; gap: 2px; }
 .pager a:last-child { text-align: right; margin-left: auto; }
 .pager span { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-60); }
@@ -403,7 +406,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   @page { size: A4 landscape; margin: 12mm; }
   body { font-size: 12px; }
   .sidebar, .topbar, .pager, .sidebar__actions, .copy { display: none !important; }
-  .main { margin: 0; }
+  .main { margin: 0; display: block; min-height: 0; }
   .page__inner { padding: 0; max-width: none; }
   body.print-all .page { display: block !important; break-after: page; }
   body.print-all .page:last-child { break-after: auto; }
