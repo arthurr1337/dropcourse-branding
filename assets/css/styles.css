@@ -167,7 +167,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .banner--ink { background: var(--ink); }
 
 .pager {
-  max-width: var(--content-w); padding: 24px 56px 64px;
+  padding: 24px 56px 64px;
   display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 24px;
 }
 .pager a { text-decoration: none; display: grid; gap: 2px; }
