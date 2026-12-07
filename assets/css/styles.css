@@ -189,6 +189,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .cover h1 {
   font-size: min(120px, 14cqw); line-height: 1; letter-spacing: -0.045em; font-weight: 400;
   white-space: nowrap; margin: 40px 0 0;
+  margin-left: -0.078em; /* cancels the B's built-in side bearing so it lines up with the logo */
 }
 .cover__credit { font-size: 15px; line-height: 1.55; margin: 24px 0 0; }
 
