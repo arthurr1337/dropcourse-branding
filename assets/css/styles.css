@@ -42,6 +42,7 @@
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-label: "Inter Display", "Inter", var(--font);
 
+  --text-body: 15px;   /* body text size, used everywhere running text appears */
   --sidebar-w: 264px;
   --content-w: 920px;
   --radius: 12px;
@@ -59,7 +60,7 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background: var(--white);
-  font-size: 15px;
+  font-size: var(--text-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -140,7 +141,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   letter-spacing: .06em; text-transform: uppercase; color: var(--zenith); margin: 0 0 12px;
 }
 .page h1 { font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 18px; }
-.lede { font-size: 17px; line-height: 1.55; color: #333; max-width: 640px; margin: 0 0 28px; }
+.lede { font-size: var(--text-body); line-height: 1.55; max-width: 680px; margin: 0 0 28px; }
 .page h2 { font-size: 22px; letter-spacing: -0.01em; font-weight: 400; margin: 0 0 6px; }
 .page h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
 .page p { margin: 0 0 14px; max-width: 680px; }
@@ -153,7 +154,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 .draft {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
-  padding: 8px 12px; border-radius: 10px; background: #fff7e0; color: #6b4700; font-size: 13px; border: 1px solid #f5dd9b;
+  padding: 8px 12px; border-radius: 10px; background: #fff7e0; color: #6b4700; font-size: var(--text-body); border: 1px solid #f5dd9b;
 }
 .draft strong { font-weight: 600; }
 
@@ -191,7 +192,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   white-space: nowrap; margin: 40px 0 0;
   margin-left: -0.078em; /* cancels the B's built-in side bearing so it lines up with the logo */
 }
-.cover__credit { font-size: 15px; line-height: 1.55; margin: 24px 0 0; }
+.cover__credit { font-size: var(--text-body); line-height: 1.55; margin: 24px 0 0; }
 
 /* ---------- Grids & cards ---------- */
 .grid { display: grid; gap: 16px; }
@@ -200,7 +201,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
 .card__body { padding: 14px 16px 16px; }
-.card__body p { margin: 0; font-size: 13.5px; color: var(--ink-60); }
+.card__body p { margin: 0; font-size: var(--text-body); color: var(--ink-60); }
 .tile {
   aspect-ratio: 16 / 10; display: grid; place-items: center; position: relative;
   border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
@@ -242,7 +243,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .dont__art::after { content: ""; position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; background: #e5484d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 6l8 8M14 6l-8 8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 .dont__body { padding: 12px 14px 14px; }
 .dont__body h3 { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: #c4262d; margin-bottom: 4px; }
-.dont__body p { font-size: 13px; color: var(--ink-60); margin: 0; }
+.dont__body p { font-size: var(--text-body); color: var(--ink-60); margin: 0; }
 .do__art::after { background: #2a9d5c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 .do__body h3 { color: #1f7a46; }
 
@@ -336,7 +337,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .img-grid figcaption { font-size: 12.5px; color: var(--ink-60); margin-top: 8px; }
 .img-wide { width: 100%; aspect-ratio: 21/9; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
 .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.rules li { padding-left: 22px; position: relative; font-size: 14px; }
+.rules li { padding-left: 22px; position: relative; font-size: var(--text-body); }
 .rules li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--drop-blue); }
 .rules--no li::before { background: #e5484d; }
 
@@ -365,14 +366,14 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .pillar { border-radius: var(--radius); padding: 22px; background: var(--snow); }
 .pillar h3 { font-size: 20px; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 10px; }
-.pillar p { font-size: 13.5px; color: var(--ink-60); margin: 0 0 12px; }
-.pillar q { display: block; font-size: 14px; quotes: "“" "”"; border-left: 2px solid var(--drop-blue); padding-left: 10px; }
-.saynot { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pillar p { font-size: var(--text-body); color: var(--ink-60); margin: 0 0 12px; }
+.pillar q { display: block; font-size: var(--text-body); quotes: "“" "”"; border-left: 2px solid var(--drop-blue); padding-left: 10px; }
+.saynot { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
 .saynot th { text-align: left; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-60); font-weight: 600; padding: 0 12px 10px 0; }
 .saynot td { padding: 12px 12px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .saynot td:first-child { color: #1f7a46; }
 .saynot td:nth-child(2) { color: #b4262c; text-decoration: line-through; text-decoration-color: rgba(180,38,44,.4); }
-.saynot td:nth-child(3) { color: var(--ink-60); font-size: 13px; }
+.saynot td:nth-child(3) { color: var(--ink-60); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
