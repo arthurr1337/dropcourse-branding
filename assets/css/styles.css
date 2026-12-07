@@ -332,6 +332,20 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .t-nav { font-size: 14px; letter-spacing: 0.01em; }
 .t-label { font-family: var(--font-label); font-weight: 500; font-size: 14px; color: var(--signal-blue); }
 .t-btn { font-size: 13px; }
+/* Text styles (from the DropCourse Framer project) */
+.ts-h1, .ts-h2, .ts-h3, .ts-h4, .ts-h5, .ts-h6 { letter-spacing: -0.02em; line-height: 1.1; }
+.ts-h1 { font-size: 56px; font-weight: 450; }
+.ts-h2 { font-size: 40px; font-weight: 450; }
+.ts-h3 { font-size: 40px; font-weight: 450; }
+.ts-h4 { font-size: 32px; font-weight: 450; }
+.ts-h5 { font-size: 24px; font-weight: 400; }
+.ts-h6 { font-size: 20px; font-weight: 400; }
+.ts-bh, .ts-bl { font-size: 18px; line-height: 1.4; }
+.ts-bm { font-size: 16px; line-height: 1.4; }
+.ts-bs { font-size: 14px; line-height: 1.4; }
+.ts-bxs { font-size: 12px; line-height: 1.4; }
+.ts-bxxs { font-size: 10px; line-height: 1.4; }
+.ts-label { font-size: 12px; line-height: 1.2; }
 .twotone { font-size: 38px; line-height: 1.08; letter-spacing: -0.02em; }
 .twotone span { color: var(--graphite); display: block; }
 .panel { background: var(--snow); border-radius: var(--radius); padding: 32px; }
