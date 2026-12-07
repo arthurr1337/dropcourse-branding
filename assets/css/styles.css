@@ -344,14 +344,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .panel { background: var(--snow); border-radius: var(--radius); padding: 32px; }
 .type-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 40px 48px; }
 .type-hero__aa { font-size: clamp(120px, 16vw, 240px); font-weight: 450; letter-spacing: -0.04em; line-height: .8; color: var(--ink); }
-.principle, .weight { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-.principle__art { background: var(--snow); padding: 28px 24px; min-height: 200px; display: flex; align-items: center; }
-.principle__pair { display: grid; gap: 18px; width: 100%; }
-.principle__tag { display: inline-block; font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-60); margin-bottom: 6px; }
-.principle__tag--no { color: #c4262d; }
-.principle__tag--yes { color: #004cff; }
-.principle__body, .weight__body { padding: 16px 18px 18px; }
-.principle__body p, .weight__body p { margin: 0; color: var(--ink-60); }
+.weight { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.weight__body { padding: 16px 18px 18px; }
+.weight__body p { margin: 0; color: var(--ink-60); }
 .weight__aa { background: var(--snow); font-size: 120px; letter-spacing: -0.03em; line-height: 1; padding: 36px 24px 28px; }
 
 /* ---------- Imagery ---------- */
