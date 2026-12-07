@@ -44,7 +44,7 @@
 
   --text-body: 15px;   /* body text size, used everywhere running text appears */
   --sidebar-w: 264px;
-  --content-w: 920px;
+  --text-w: 680px;     /* max line length for paragraphs; everything else spans the page */
   --radius: 12px;
   --line: var(--mist);
 
@@ -135,16 +135,16 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 /* ---------- Pages ---------- */
 .page { display: none; }
 .page.is-active { display: block; }
-.page__inner { max-width: var(--content-w); padding: 56px 56px 24px; }
+.page__inner { padding: 56px 56px 24px; }
 .eyebrow {
   font-family: var(--font-label); font-weight: 500; font-size: 12px;
   letter-spacing: .06em; text-transform: uppercase; color: var(--zenith); margin: 0 0 12px;
 }
 .page h1 { font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 18px; }
-.lede { font-size: var(--text-body); line-height: 1.55; max-width: 680px; margin: 0 0 28px; }
+.lede { font-size: var(--text-body); line-height: 1.55; max-width: var(--text-w); margin: 0 0 28px; }
 .page h2 { font-size: 22px; letter-spacing: -0.01em; font-weight: 400; margin: 0 0 6px; }
 .page h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
-.page p { margin: 0 0 14px; max-width: 680px; }
+.page p { margin: 0 0 14px; max-width: var(--text-w); }
 .muted { color: var(--ink-60); }
 .small { font-size: 13px; }
 .section { padding: 32px 0; border-top: 1px solid var(--line); }
@@ -262,7 +262,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .powered { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-60); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
 .powered img { height: 12px; width: auto; }
 
-.positions { aspect-ratio: 16/9; border-radius: var(--radius); background: var(--img-peaks) center 45%/cover, var(--sky); position: relative; overflow: hidden; }
+.positions { aspect-ratio: 16/9; max-height: 560px; border-radius: var(--radius); background: var(--img-peaks) center 45%/cover, var(--sky); position: relative; overflow: hidden; }
 .positions .slot { position: absolute; width: 22%; padding: 10px; }
 .positions .slot img { width: 100%; }
 .positions .slot--tl { top: 5%; left: 4%; outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
@@ -335,7 +335,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .img-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
 .img-grid img.tall { aspect-ratio: 9/16; }
 .img-grid figcaption { font-size: 12.5px; color: var(--ink-60); margin-top: 8px; }
-.img-wide { width: 100%; aspect-ratio: 21/9; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
+.img-wide { width: 100%; aspect-ratio: 21/9; max-height: 520px; object-fit: cover; border-radius: var(--radius); background: var(--cloud); }
 .rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .rules li { padding-left: 22px; position: relative; font-size: var(--text-body); }
 .rules li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--drop-blue); }
@@ -414,5 +414,5 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 /* ---------- Logo diagrams ---------- */
 .diagram { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 32px; }
-.diagram svg { display: block; width: 100%; height: auto; }
+.diagram svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
 .diagram--narrow svg { max-width: 360px; margin: 0 auto; }
