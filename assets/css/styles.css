@@ -135,7 +135,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 /* ---------- Pages ---------- */
 .page { display: none; }
 .page.is-active { display: block; }
-.page__inner { padding: 56px 56px 24px; }
+.page__inner { padding: 56px 56px 32px; }
 .eyebrow {
   font-family: var(--font-label); font-weight: 500; font-size: 12px;
   letter-spacing: .06em; text-transform: uppercase; color: var(--zenith); margin: 0 0 12px;
@@ -147,8 +147,11 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .page p { margin: 0 0 14px; max-width: var(--text-w); }
 .muted { color: var(--ink-60); }
 .small { font-size: 13px; }
-.section { padding: 32px 0; border-top: 1px solid var(--line); }
-.section:first-of-type { border-top: 0; }
+/* Every section: a divider line with 32px of space above and below it */
+.section { padding: 32px 0; margin-top: 32px; border-top: 1px solid var(--line); }
+.section + .section { margin-top: 0; }
+.section:last-child { padding-bottom: 0; }
+.page__inner > :last-child, .page__inner > .section:last-child > :last-child { margin-bottom: 0; }
 .section__head { margin-bottom: 18px; }
 .section__head p { color: var(--ink-60); margin: 0; }
 
@@ -170,7 +173,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 .pager {
   padding: 24px 56px 64px;
-  display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 24px;
+  display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); margin-top: 0;
 }
 .pager a { text-decoration: none; display: grid; gap: 2px; }
 .pager a:last-child { text-align: right; margin-left: auto; }
@@ -259,14 +262,14 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .powered { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-60); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
 .powered img { height: 18px; width: auto; }
 
-.positions { aspect-ratio: 16/9; max-height: 560px; border-radius: var(--radius); background: var(--img-peaks) center 45%/cover, var(--sky); position: relative; overflow: hidden; }
-.positions .slot { position: absolute; width: 22%; padding: 10px; }
+.positions { width: 100%; height: clamp(320px, 40vw, 560px); border-radius: var(--radius); background: var(--img-peaks) center 45%/cover, var(--sky); position: relative; overflow: hidden; }
+.positions .slot { position: absolute; width: clamp(140px, 18%, 220px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .positions .slot img { width: 100%; }
-.positions .slot--tl { top: 5%; left: 4%; outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
-.positions .slot--tr { top: 5%; right: 4%; opacity: .45; }
-.positions .slot--bl { bottom: 5%; left: 4%; opacity: .45; }
-.positions .slot--br { bottom: 5%; right: 4%; opacity: .45; }
-.positions .tag { position: absolute; font-size: 11px; color: #fff; background: rgba(0,0,0,.35); padding: 2px 8px; border-radius: 999px; }
+.positions .slot--tl { top: 6%; left: 4%; }
+.positions .slot--tr { top: 6%; right: 4%; opacity: .4; }
+.positions .slot--bl { bottom: 6%; left: 4%; opacity: .4; }
+.positions .slot--br { bottom: 6%; right: 4%; opacity: .4; }
+.positions .tag { font-family: var(--font-label); font-weight: 500; font-size: 12px; color: #004cff; background: #fff; padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,40,120,.18); }
 
 /* ---------- Colour ---------- */
 .swatches { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
