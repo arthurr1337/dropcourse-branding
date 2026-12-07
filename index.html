@@ -10,7 +10,7 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logos/app-icon/dropcourse-app-icon-180.png">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
 </head>
 <body>
 <div class="app">
@@ -339,11 +339,11 @@
       <div class="page__inner">
         <p class="eyebrow">Colour</p>
         <h1>Brand gradient</h1>
-        <p class="lede">A subtle Drop Blue → Deep Blue → Drop Blue sweep with a soft blue glow underneath. It’s used for primary buttons and nowhere else.</p>
-        <div class="tile tile--blue" style="aspect-ratio:21/9;box-shadow:var(--brand-glow)"><span style="font-size:28px;letter-spacing:-0.02em">97° · #208DE8 → #347AE3 → #208DE8</span></div>
+        <p class="lede">A left-to-right blend from #004CFF to #007CEB, with a soft blue glow underneath on buttons. It’s reserved for primary buttons and the app icon.</p>
+        <div class="tile tile--blue" style="aspect-ratio:21/9;box-shadow:var(--brand-glow)"><span style="font-size:28px;letter-spacing:-0.02em">Linear 90° · #004CFF → #007CEB</span></div>
         <div class="section">
           <div class="section__head"><h2>CSS</h2></div>
-          <div class="codeblock"><button class="copy" type="button" data-copy-from="#css-gradient">Copy</button><pre id="css-gradient">background: linear-gradient(97deg, #208DE8 0%, #347AE3 74.69%, #208DE8 100%);
+          <div class="codeblock"><button class="copy" type="button" data-copy-from="#css-gradient">Copy</button><pre id="css-gradient">background: linear-gradient(90deg, #004CFF 0%, #007CEB 100%);
 box-shadow:
   0 0.54px 0.98px -0.92px rgba(45, 86, 219, 0.54),
   0 2.06px 3.71px -1.83px rgba(45, 86, 219, 0.53),
@@ -366,13 +366,15 @@ border-radius: 12px;</pre></div>
           <div class="contrast__item" data-fg="#FFFFFF" data-bg="#026AE2" data-label="White on Zenith"></div>
           <div class="contrast__item" data-fg="#FFFFFF" data-bg="#347AE3" data-label="White on Deep Blue"></div>
           <div class="contrast__item" data-fg="#FFFFFF" data-bg="#208DE8" data-label="White on Drop Blue"></div>
+          <div class="contrast__item" data-fg="#FFFFFF" data-bg="#004CFF" data-label="White on gradient start"></div>
+          <div class="contrast__item" data-fg="#FFFFFF" data-bg="#007CEB" data-label="White on gradient end"></div>
           <div class="contrast__item" data-fg="#0084D1" data-bg="#FFFFFF" data-label="Signal Blue on White"></div>
           <div class="contrast__item" data-fg="#026AE2" data-bg="#FFFFFF" data-label="Zenith on White"></div>
         </div>
         <div class="section" style="margin-top:24px">
           <div class="section__head"><h2>What this means today</h2></div>
           <ul class="rules">
-            <li>The primary button (white 13 px text on Drop Blue → Deep Blue) is below AA. Fix it by moving the text to 15 px+ medium weight, or by shifting the gradient towards Zenith.</li>
+            <li>On the brand gradient, white text passes AA at the #004CFF end (6.04:1) but drops to 4.13:1 at the #007CEB end. Keep button labels centred, and use 15 px+ medium weight for any text that sits over the lighter end.</li>
             <li>Signal Blue section labels (14 px) are below AA. Zenith (#026AE2) passes and looks almost the same.</li>
             <li>Ink, Graphite and Ink 60% on White or Cloud all pass for body copy.</li>
           </ul>

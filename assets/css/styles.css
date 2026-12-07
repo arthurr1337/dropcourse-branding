@@ -34,7 +34,7 @@
   --haze: #a5cdf6;
   --frost: #cddff5;
 
-  --brand-gradient: linear-gradient(97deg, #208de8 0%, #347ae3 74.69%, #208de8 100%);
+  --brand-gradient: linear-gradient(90deg, #004cff 0%, #007ceb 100%);
   --brand-glow: 0 0.54px 0.98px -0.92px rgba(45, 86, 219, 0.54),
     0 2.06px 3.71px -1.83px rgba(45, 86, 219, 0.53),
     0 9px 16.2px -2.75px rgba(45, 86, 219, 0.45);

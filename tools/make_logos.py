@@ -45,9 +45,10 @@ def app_icon(mark_paths, size=512):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}" '
         'role="img" aria-label="dropcourse app icon"><title>dropcourse app icon</title>'
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#2E9AF0"/><stop offset="0.55" stop-color="#208DE8"/>'
-        '<stop offset="1" stop-color="#347AE3"/></linearGradient></defs>'
+        # Brand gradient: linear, left to right, #004CFF -> #007CEB
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">'
+        '<stop offset="0" stop-color="#004CFF"/><stop offset="1" stop-color="#007CEB"/>'
+        '</linearGradient></defs>'
         f'<rect width="{size}" height="{size}" rx="{r:.1f}" fill="url(#g)"/>'
         f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.4f})">{inner}</g></svg>\n'
     )
