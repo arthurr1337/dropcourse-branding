@@ -136,15 +136,13 @@
   document.querySelectorAll(".contrast__item[data-fg]").forEach((el) => {
     const fg = el.dataset.fg, bg = el.dataset.bg;
     const r = contrast(fg, bg);
-    let grade = "AAA", cls = "";
-    if (r < 3) { grade = "Fail"; cls = "badge--fail"; }
-    else if (r < 4.5) { grade = "Below AA"; cls = "badge--below"; }
-    else if (r < 7) grade = "AA";
+    // One badge style everywhere: filled with the text colour, lettered in the background colour
+    const grade = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "Below AA";
     el.style.background = bg;
     el.style.color = fg;
     el.innerHTML =
       '<div class="contrast__sample">Start selling</div>' +
-      '<div class="contrast__meta"><span></span><span><span class="badge ' + cls + '">' + grade + "</span> " + r.toFixed(2) + ":1</span></div>";
+      '<div class="contrast__meta"><span></span><span><span class="badge" style="background:' + fg + ';color:' + bg + '">' + grade + "</span> " + r.toFixed(2) + ":1</span></div>";
     el.querySelector(".contrast__meta > span").textContent = el.dataset.label;
   });
 
