@@ -10,7 +10,7 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logos/app-icon/dropcourse-app-icon-180.png">
   <link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=30">
+  <link rel="stylesheet" href="assets/css/styles.css?v=31">
 </head>
 <body>
 <div class="app">
@@ -615,10 +615,11 @@ font-family: "Geist", system-ui, sans-serif;</pre></div>
               <span class="btn-anatomy__pad btn-anatomy__pad--b">7</span>
               <span class="btn-anatomy__pad btn-anatomy__pad--l">16</span>
               <span class="btn-anatomy__pad btn-anatomy__pad--r">16</span>
-              <span class="btn-anatomy__dim"><span>28</span></span>
+              <span class="btn-anatomy__dim"><span>32</span></span>
             </div>
             <div class="btn-anatomy__legend">
               <span><b>Label</b> Geist Regular 15, line height 100%</span>
+              <span><b>Size</b> 32 high, width fits the label</span>
               <span><b>Padding</b> 6 · 16 · 7 · 16</span>
               <span><b>Radius</b> 12, 90% corner smoothing</span>
             </div>
@@ -629,7 +630,9 @@ font-family: "Geist", system-ui, sans-serif;</pre></div>
           <table class="specs">
             <tbody>
               <tr><th>Label</th><td>Geist Regular, 15 px, line height 1em, letter spacing 0, <span class="chip" style="background:#fff"></span>#FFFFFF</td></tr>
-              <tr><th>Padding</th><td>6 top, 16 right, 7 bottom, 16 left. One line of text gives a 28 px button.</td></tr>
+              <tr><th>Size</th><td>Height fixed at 32 px. Width fits the label (122.5 px for “Book a demo”).</td></tr>
+              <tr><th>Layout</th><td>Horizontal stack, centred both ways, no wrap, 7 px gap (for an icon next to the label)</td></tr>
+              <tr><th>Padding</th><td>6 top, 16 right, 7 bottom, 16 left</td></tr>
               <tr><th>Corners</th><td>12 px radius with 90% corner smoothing (squircle). In CSS, border-radius: 12px is the closest match.</td></tr>
               <tr><th>Fill</th><td><span class="chip" style="background:linear-gradient(97deg,#208DE8 0%,#347AE3 74.69%,#208DE8 100%)"></span>Linear 97°: #208DE8 0% → #347AE3 74.69% → #208DE8 100%</td></tr>
               <tr><th>Border</th><td>Solid, inside, white at low opacity <span class="est">(1 px at 20% assumed)</span></td></tr>
@@ -648,8 +651,12 @@ font-family: "Geist", system-ui, sans-serif;</pre></div>
 .button-primary {
   --btn-a: #208DE8;
   --btn-b: #347AE3;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
   padding: 6px 16px 7px;
   border-radius: 12px;
   font: 400 15px/1 "Geist", sans-serif;

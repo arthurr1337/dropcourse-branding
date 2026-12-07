@@ -382,8 +382,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 @property --btn-b { syntax: "<color>"; inherits: false; initial-value: #347ae3; }
 .dc-btn {
   --btn-a: #208de8; --btn-b: #347ae3;
-  display: inline-flex; align-items: center; white-space: nowrap;
-  padding: 6px 16px 7px; border-radius: 12px; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: nowrap; white-space: nowrap;
+  height: 32px; padding: 6px 16px 7px; border-radius: 12px; border: 0;
   font-family: var(--font); font-weight: 400; font-size: 15px; line-height: 1; letter-spacing: 0;
   color: #fff; text-decoration: none;
   background: linear-gradient(97deg, var(--btn-a) 0%, var(--btn-b) 74.69%, var(--btn-a) 100%);
