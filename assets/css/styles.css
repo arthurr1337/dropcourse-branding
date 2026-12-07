@@ -423,7 +423,16 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .dc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 4px; border-radius: 999px; font-size: 12px; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); }
 .dc-pill b { font-weight: 400; background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 8px; }
 .dc-pill span { padding-right: 8px; }
-.dc-label { font-weight: 500; font-size: 14px; color: var(--signal-blue); }
+.dc-label {
+  display: inline-block; font-weight: 500; font-size: 14px; line-height: 1.4; padding-bottom: 2px;
+  color: var(--signal-blue); border-bottom: 1px dashed var(--signal-blue);
+  /* Shimmer: a band of white at 75% sweeps across the text */
+  background: linear-gradient(100deg, var(--signal-blue) 38%, rgba(255,255,255,.75) 50%, var(--signal-blue) 62%) 100% 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: dc-shimmer 3s ease-in-out infinite;
+}
+@keyframes dc-shimmer { 0% { background-position: 100% 0; } 70%, 100% { background-position: 0% 0; } }
+@media (prefers-reduced-motion: reduce) { .dc-label { animation: none; } }
 .dc-card { width: 300px; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--mist); text-align: left; }
 .dc-card img { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
 .dc-card__body { padding: 16px; }
@@ -470,6 +479,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 /* ---------- Print / PDF ---------- */
 @media print {
+  .dc-label { background: none; -webkit-text-fill-color: currentColor; animation: none; }
   @page { size: A4 landscape; margin: 12mm; }
   body { font-size: 12px; }
   .sidebar, .topbar, .pager, .sidebar__actions, .copy { display: none !important; }
