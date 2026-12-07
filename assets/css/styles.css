@@ -342,8 +342,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .twotone { font-size: 38px; line-height: 1.08; letter-spacing: -0.02em; }
 .twotone span { color: var(--graphite); display: block; }
 .panel { background: var(--snow); border-radius: var(--radius); padding: 32px; }
-.type-hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: 40px 48px; }
-.type-hero__aa { font-size: clamp(120px, 16vw, 240px); font-weight: 450; letter-spacing: -0.04em; line-height: .8; color: var(--ink); }
+.page .after-block { margin-top: 32px; color: #333; }
 .weight { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .weight__body { padding: 16px 18px 18px; }
 .weight__body p { margin: 0; color: var(--ink-60); }
@@ -410,7 +409,6 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   .page__inner { padding-top: 32px; }
   .page h1 { font-size: 34px; }
   .grid--2, .grid--3, .grid--4, .img-grid, .contrast, .pillars, .swatches--3 { grid-template-columns: 1fr; }
-  .type-hero { grid-template-columns: 1fr; padding: 28px; }
   .swatches { grid-template-columns: 1fr; }
   .specimen__row, .scale__row { grid-template-columns: 1fr; }
   .glance { grid-template-columns: repeat(2, minmax(0,1fr)); }
