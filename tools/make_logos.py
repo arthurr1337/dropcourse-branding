@@ -1,117 +1,104 @@
-"""Generate Dropcourse logo files from the verified path data.
+"""Generate every DropCourse logo file from the official artwork.
 
-Run:  python3 tools/make_logos.py
-Writes SVG + PNG files into assets/logos and a zip into assets/downloads.
+Sources (exported from the "One Sheet Brand Guideline" in Figma):
+  tools/source/dropcourse-logo-primary.svg   cap #104BFF + black wordmark, 511 x 94
+  tools/source/dropcourse-logo-stacked.svg   cap above wordmark, 218 x 191
+
+Run:  python3 tools/make_logos.py   (needs rsvg-convert)
+Writes SVG + PNG files into assets/logos, favicons into the site root,
+and assets/downloads/dropcourse-logos.zip.
 """
-import os, subprocess, zipfile
-from logo_paths import WORDMARK, MARK
+import os, re, shutil, subprocess, zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SRC = os.path.join(ROOT, "tools", "source")
 OUT = os.path.join(ROOT, "assets", "logos")
-COLORS = {"white": "#FFFFFF", "black": "#000000", "blue": "#208DE8"}
 
-FULL_W, FULL_H = 127.978, 23.373
-MARK_W, MARK_H = 21.589, 18.123
-WM_X0 = 24.903           # wordmark left edge in the full logo
-WM_W = FULL_W - WM_X0    # 103.075
+LOGO_BLUE = "#104BFF"
+VARIANTS = {"colour": None, "black": "#000000", "white": "#FFFFFF"}
 
-
-def paths(ds, fill, transform=None):
-    t = f' transform="{transform}"' if transform else ""
-    inner = "".join(f'<path d="{d}" fill="{fill}"/>' for d in ds)
-    return f"<g{t}>{inner}</g>"
+# Bounding boxes measured from the source paths
+MARK_W, MARK_H = 86.204, 72.545           # cap in the primary logo
 
 
-def svg(w, h, body, title):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" '
-            f'role="img" aria-label="{title}"><title>{title}</title>{body}</svg>\n')
+def read_paths(name):
+    s = open(os.path.join(SRC, f"dropcourse-logo-{name}.svg")).read()
+    vb = re.search(r'viewBox="([^"]+)"', s).group(1)
+    paths = re.findall(r'<path d="([^"]+)" fill="([^"]+)"/>', s)
+    return vb, [(d, LOGO_BLUE if f.upper() == LOGO_BLUE else "#000000") for d, f in paths]
 
 
-def full(fill):
-    return svg(FULL_W, FULL_H, paths(WORDMARK + MARK, fill), "dropcourse")
+def svg(viewbox, paths, fill_override, title, extra=""):
+    w, h = viewbox.split()[2:]
+    body = "".join(f'<path d="{d}" fill="{fill_override or f}"/>' for d, f in paths)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{viewbox}" '
+            f'fill="none" role="img" aria-label="{title}"><title>{title}</title>{extra}{body}</svg>\n')
 
 
-def mark(fill):
-    return svg(MARK_W, MARK_H, paths(MARK, fill), "dropcourse mark")
-
-
-def stacked(fill):
-    s = 1.7                                   # mark scale relative to the wordmark
-    mw, mh = MARK_W * s, MARK_H * s
-    gap = 5.0
-    w = WM_W
-    body = paths(MARK, fill, f"translate({(w - mw) / 2:.3f} 0) scale({s})")
-    body += paths(WORDMARK, fill, f"translate({-WM_X0:.3f} {mh + gap:.3f})")
-    return svg(w, mh + gap + FULL_H, body, "dropcourse stacked logo")
-
-
-def app_icon(size=512):
+def app_icon(mark_paths, size=512):
     r = size * 0.225
     mw = size * 0.56
     s = mw / MARK_W
     mh = MARK_H * s
     x, y = (size - mw) / 2, (size - mh) / 2 + size * 0.01
-    body = (
+    inner = "".join(f'<path d="{d}" fill="#FFFFFF"/>' for d, _ in mark_paths)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}" '
+        'role="img" aria-label="dropcourse app icon"><title>dropcourse app icon</title>'
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
         '<stop offset="0" stop-color="#2E9AF0"/><stop offset="0.55" stop-color="#208DE8"/>'
         '<stop offset="1" stop-color="#347AE3"/></linearGradient></defs>'
         f'<rect width="{size}" height="{size}" rx="{r:.1f}" fill="url(#g)"/>'
-        + paths(MARK, "#FFFFFF", f"translate({x:.2f} {y:.2f}) scale({s:.4f})")
+        f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.4f})">{inner}</g></svg>\n'
     )
-    return svg(size, size, body, "dropcourse app icon")
 
 
 def write(rel, content):
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    with open(p, "w") as f:
-        f.write(content)
+    open(p, "w").write(content)
     return p
 
 
-def png(src, dst, width=None, height=None):
-    args = ["rsvg-convert", src, "-o", dst]
-    if width:
-        args[1:1] = ["-w", str(width)]
-    if height:
-        args[1:1] = ["-h", str(height)]
-    subprocess.run(args, check=True)
+def png(src, dst, width):
+    subprocess.run(["rsvg-convert", "-w", str(width), src, "-o", dst], check=True)
 
 
 def main():
-    made = []
-    for name, hexv in COLORS.items():
-        made.append(write(f"full/dropcourse-logo-{name}.svg", full(hexv)))
-        made.append(write(f"mark/dropcourse-mark-{name}.svg", mark(hexv)))
-    for name in ("white", "black"):
-        made.append(write(f"stacked/dropcourse-stacked-{name}.svg", stacked(COLORS[name])))
-    icon = write("app-icon/dropcourse-app-icon.svg", app_icon())
-    made.append(icon)
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
 
-    # PNG exports
-    for name in COLORS:
-        png(os.path.join(OUT, f"full/dropcourse-logo-{name}.svg"),
-            os.path.join(OUT, f"full/dropcourse-logo-{name}@1200w.png"), width=1200)
-        png(os.path.join(OUT, f"mark/dropcourse-mark-{name}.svg"),
-            os.path.join(OUT, f"mark/dropcourse-mark-{name}@512w.png"), width=512)
+    vb_p, primary = read_paths("primary")
+    vb_s, stacked = read_paths("stacked")
+    mark = [(d, f) for d, f in primary if f == LOGO_BLUE]
+
+    for v, fill in VARIANTS.items():
+        p = write(f"primary/dropcourse-logo-{v}.svg", svg(vb_p, primary, fill, "dropcourse"))
+        png(p, p.replace(".svg", "@1200w.png"), 1200)
+        p = write(f"stacked/dropcourse-stacked-{v}.svg", svg(vb_s, stacked, fill, "dropcourse stacked logo"))
+        png(p, p.replace(".svg", "@800w.png"), 800)
+        p = write(f"mark/dropcourse-mark-{v}.svg",
+                  svg(f"0 0 {MARK_W} {MARK_H}", mark, fill, "dropcourse mark"))
+        png(p, p.replace(".svg", "@512w.png"), 512)
+
+    icon = write("app-icon/dropcourse-app-icon.svg", app_icon(mark))
     for px in (1024, 512, 256, 180, 64, 48, 32, 16):
-        png(icon, os.path.join(OUT, f"app-icon/dropcourse-app-icon-{px}.png"), width=px)
+        png(icon, os.path.join(OUT, f"app-icon/dropcourse-app-icon-{px}.png"), px)
 
-    # Favicon for the portal itself
-    png(icon, os.path.join(ROOT, "favicon.png"), width=64)
-    with open(os.path.join(ROOT, "favicon.svg"), "w") as f:
-        f.write(app_icon())
+    # Favicons for the portal itself
+    shutil.copy(icon, os.path.join(ROOT, "favicon.svg"))
+    png(icon, os.path.join(ROOT, "favicon.png"), 64)
 
-    # Zip everything under assets/logos
+    # One zip with everything
     dl = os.path.join(ROOT, "assets", "downloads")
     os.makedirs(dl, exist_ok=True)
     zp = os.path.join(dl, "dropcourse-logos.zip")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
-        for base, _, files in os.walk(OUT):
+        for base, _, files in sorted(os.walk(OUT)):
             for fn in sorted(files):
-                full_p = os.path.join(base, fn)
-                z.write(full_p, os.path.join("dropcourse-logos", os.path.relpath(full_p, OUT)))
-    print("ok", len(made), "svgs;", zp)
+                fp = os.path.join(base, fn)
+                z.write(fp, os.path.join("dropcourse-logos", os.path.relpath(fp, OUT)))
+    print("ok", zp)
 
 
 if __name__ == "__main__":

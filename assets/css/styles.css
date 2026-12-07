@@ -411,3 +411,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .card, .tile, .swatch, .contrast__item, .dont, figure { break-inside: avoid; }
 }
+
+/* ---------- Logo diagrams ---------- */
+.diagram { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px 32px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram--narrow svg { max-width: 360px; margin: 0 auto; }
