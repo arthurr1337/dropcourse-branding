@@ -138,7 +138,7 @@
     const r = contrast(fg, bg);
     let grade = "AAA", cls = "";
     if (r < 3) { grade = "Fail"; cls = "badge--fail"; }
-    else if (r < 4.5) { grade = "Large text only"; cls = "badge--large"; }
+    else if (r < 4.5) { grade = "Below AA"; cls = "badge--below"; }
     else if (r < 7) grade = "AA";
     el.style.background = bg;
     el.style.color = fg;
