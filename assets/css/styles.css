@@ -32,6 +32,10 @@
   --brand-glow: 0 0.54px 0.98px -0.92px rgba(45, 86, 219, 0.54),
     0 2.06px 3.71px -1.83px rgba(45, 86, 219, 0.53),
     0 9px 16.2px -2.75px rgba(45, 86, 219, 0.45);
+  /* Royal Blue button: inner border, two 2px edge shadows, then the blue glow */
+  --button-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+    0 0 2px rgba(45, 86, 219, 0.5), 0 0 2px rgba(214, 222, 255, 0.5),
+    var(--brand-glow);
 
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -372,13 +376,50 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .ui-stage { border-radius: var(--radius); padding: 40px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .ui-stage--sky { background: var(--img-sky) center/cover, var(--zenith); }
 .ui-stage--light { background: var(--snow); }
+/* Primary button, "Royal Blue" (Framer component). Gradient stops are registered
+   so the hover change can animate. */
+@property --btn-a { syntax: "<color>"; inherits: false; initial-value: #208de8; }
+@property --btn-b { syntax: "<color>"; inherits: false; initial-value: #347ae3; }
 .dc-btn {
-  display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 12px;
-  font-family: var(--font); font-size: 13px; color: #fff; text-decoration: none; border: 0;
-  background: var(--brand-gradient); box-shadow: var(--brand-glow);
+  --btn-a: #208de8; --btn-b: #347ae3;
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: 6px 16px 7px; border-radius: 12px; border: 0;
+  font-family: var(--font); font-weight: 400; font-size: 15px; line-height: 1; letter-spacing: 0;
+  color: #fff; text-decoration: none;
+  background: linear-gradient(97deg, var(--btn-a) 0%, var(--btn-b) 74.69%, var(--btn-a) 100%);
+  box-shadow: var(--button-shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: --btn-a .25s ease-out, --btn-b .25s ease-out;
 }
+.dc-btn:hover, .dc-btn.is-hover { --btn-a: #3d9cec; --btn-b: #4a8ae7; }
 .dc-btn--white { background: #fff; color: #000; box-shadow: 0 0.48px 0.87px -1.375px rgba(255,255,255,.54), 0 4px 7.2px -2.75px rgba(255,255,255,.45); }
-.dc-btn--ghost { background: rgba(255,255,255,.15); box-shadow: none; border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+.dc-btn--ghost { background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+
+/* Anatomy diagram: the real button at 3x, padding shown as overlays */
+.btn-anatomy { background: var(--snow); border-radius: var(--radius); padding: 72px 24px 56px; display: grid; justify-items: center; gap: 40px; }
+.btn-anatomy__frame { position: relative; display: flex; }
+.btn-anatomy__frame .dc-btn { zoom: 3; }
+.btn-anatomy__pad { position: absolute; display: grid; place-items: center; font-size: 11px; line-height: 1; color: rgba(255,255,255,.85); pointer-events: none; }
+.btn-anatomy__content { position: absolute; top: 18px; bottom: 21px; left: 48px; right: 48px; outline: 1px dashed rgba(255,255,255,.75); pointer-events: none; }
+.btn-anatomy__pad--t { top: 0; left: 48px; right: 48px; height: 18px; }
+.btn-anatomy__pad--b { bottom: 0; left: 48px; right: 48px; height: 21px; }
+.btn-anatomy__pad--l { top: 0; bottom: 0; left: 0; width: 48px; }
+.btn-anatomy__pad--r { top: 0; bottom: 0; right: 0; width: 48px; }
+.btn-anatomy__dim { position: absolute; top: 0; bottom: 0; left: calc(100% + 20px); border-left: 1px solid var(--ink-60); font-size: 11.5px; color: var(--ink-60); }
+.btn-anatomy__dim::before, .btn-anatomy__dim::after { content: ""; position: absolute; left: -5px; width: 9px; border-top: 1px solid var(--ink-60); }
+.btn-anatomy__dim::before { top: 0; } .btn-anatomy__dim::after { bottom: 0; }
+.btn-anatomy__dim span { position: absolute; top: 50%; left: 8px; transform: translateY(-50%); white-space: nowrap; }
+.btn-anatomy__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; font-size: 12.5px; color: var(--ink-60); }
+.btn-anatomy__legend b { font-weight: 500; color: var(--ink); }
+
+/* Spec table */
+.specs { width: 100%; border-collapse: collapse; font-size: var(--text-body); }
+.specs th { text-align: left; font-weight: 400; color: var(--ink-60); width: 190px; padding: 12px 16px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.specs td { padding: 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.specs tr:first-child th, .specs tr:first-child td { border-top: 0; padding-top: 0; }
+.chip { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.est { font-size: 12.5px; color: var(--ink-60); }
+
 .dc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 4px; border-radius: 999px; font-size: 12px; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); }
 .dc-pill b { font-weight: 400; background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 8px; }
 .dc-pill span { padding-right: 8px; }
@@ -420,6 +461,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
   .swatches { grid-template-columns: 1fr; }
   .specimen__row, .scale__row { grid-template-columns: 1fr; }
   .glance { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .btn-anatomy__frame { zoom: .62; margin-right: 40px; }
+  .specs th { width: 110px; }
   .cover { padding: 28px 22px; }
   .banner { height: 200px; }
   .t-hero, .t-price { font-size: 40px; } .t-h2, .twotone { font-size: 28px; }
