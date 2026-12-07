@@ -255,10 +255,9 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 
 .lockup { display: flex; align-items: center; gap: 22px; }
 .lockup__divider { width: 1px; align-self: stretch; background: currentColor; opacity: .35; }
-.partner { font-weight: 600; letter-spacing: -0.02em; font-size: 26px; display: flex; align-items: center; gap: 8px; }
-.partner i { width: 26px; height: 26px; border-radius: 7px; background: #e3d5ff; display: inline-block; }
-.powered { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-60); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
-.powered img { height: 12px; width: auto; }
+.learnly { height: 32px; width: auto; }  /* sample creator brand */
+.powered { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-60); padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+.powered img { height: 18px; width: auto; }
 
 .positions { aspect-ratio: 16/9; max-height: 560px; border-radius: var(--radius); background: var(--img-peaks) center 45%/cover, var(--sky); position: relative; overflow: hidden; }
 .positions .slot { position: absolute; width: 22%; padding: 10px; }
