@@ -179,16 +179,16 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .cover {
   min-height: 100vh; position: relative; color: var(--white); overflow: hidden;
   background: var(--img-hero) center 30%/cover no-repeat, var(--zenith);
-  display: flex; flex-direction: column; justify-content: space-between; padding: 56px;
+  display: flex; flex-direction: column; padding: 56px;
+  container-type: inline-size;
 }
 .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,74,170,.25) 0%, rgba(2,74,170,0) 45%, rgba(0,30,80,.25) 100%); pointer-events: none; }
 .cover > * { position: relative; z-index: 1; }
-.cover h1 { font-size: clamp(64px, 11vw, 148px); line-height: .92; letter-spacing: -0.045em; font-weight: 400; margin: 0; }
-.cover__meta { font-size: 14px; line-height: 1.6; }
-.cover__meta strong { font-weight: 600; display: block; }
-.cover__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.cover__icon { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 40px rgba(0,40,120,.35); }
-.cover__start { display: inline-flex; margin-top: 18px; }
+/* One line, sized to the cover's width ("Brand guidelines" ≈ 6.93em wide in Geist at −4.5% tracking) */
+.cover h1 {
+  font-size: min(14cqw, 220px); line-height: 1; letter-spacing: -0.045em; font-weight: 400;
+  white-space: nowrap; margin: auto 0;
+}
 
 /* ---------- Grids & cards ---------- */
 .grid { display: grid; gap: 16px; }
