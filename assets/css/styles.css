@@ -9,12 +9,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "Inter Display";
-  src: url("../fonts/InterDisplay-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
 
 :root {
   /* Brand colours (as used on dropcourse.framer.website) */
@@ -40,7 +34,6 @@
     0 9px 16.2px -2.75px rgba(45, 86, 219, 0.45);
 
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-label: "Inter Display", "Inter", var(--font);
 
   --text-body: 15px;   /* body text size, used everywhere running text appears */
   --sidebar-w: 264px;
@@ -145,7 +138,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .page.is-active { display: block; }
 .page__inner { padding: 56px 56px 32px; }
 .eyebrow {
-  font-family: var(--font-label); font-weight: 500; font-size: 12px;
+  font-weight: 500; font-size: 12px;
   letter-spacing: .06em; text-transform: uppercase; color: var(--zenith); margin: 0 0 12px;
 }
 .page h1 { font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-weight: 400; margin: 0 0 18px; }
@@ -278,7 +271,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .positions .slot--tr { top: 6%; right: 4%; opacity: .4; }
 .positions .slot--bl { bottom: 6%; left: 4%; opacity: .4; }
 .positions .slot--br { bottom: 6%; right: 4%; opacity: .4; }
-.positions .tag { font-family: var(--font-label); font-weight: 500; font-size: 12px; color: #004cff; background: #fff; padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,40,120,.18); }
+.positions .tag { font-weight: 500; font-size: 12px; color: #004cff; background: #fff; padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,40,120,.18); }
 
 /* ---------- Colour ---------- */
 .swatches { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -316,6 +309,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .specimen__row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: end; border-top: 1px solid rgba(255,255,255,.15); padding-top: 24px; }
 .specimen__row:first-child { border-top: 0; padding-top: 0; }
 .specimen__big { font-size: 72px; line-height: 1; letter-spacing: -0.03em; }
+.specimen__weights { display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; }
 .specimen__chars { font-size: 15px; line-height: 1.5; opacity: .85; word-break: break-all; }
 .specimen__label { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
 .specimen .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); height: 34px; margin-top: 14px; }
@@ -330,7 +324,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .t-body-l { font-size: 16px; line-height: 1.5; }
 .t-body { font-size: 14px; line-height: 1.45; color: var(--ink-60); }
 .t-nav { font-size: 14px; letter-spacing: 0.01em; }
-.t-label { font-family: var(--font-label); font-weight: 500; font-size: 14px; color: var(--signal-blue); }
+.t-label { font-weight: 500; font-size: 14px; color: var(--signal-blue); }
 .t-btn { font-size: 13px; }
 /* Text styles (from the DropCourse Framer project) */
 .ts-h1, .ts-h2, .ts-h3, .ts-h4, .ts-h5, .ts-h6 { letter-spacing: -0.02em; line-height: 1.1; }
@@ -376,7 +370,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .dc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 4px; border-radius: 999px; font-size: 12px; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); }
 .dc-pill b { font-weight: 400; background: rgba(255,255,255,.25); border-radius: 999px; padding: 2px 8px; }
 .dc-pill span { padding-right: 8px; }
-.dc-label { font-family: var(--font-label); font-weight: 500; font-size: 14px; color: var(--signal-blue); }
+.dc-label { font-weight: 500; font-size: 14px; color: var(--signal-blue); }
 .dc-card { width: 300px; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--mist); text-align: left; }
 .dc-card img { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
 .dc-card__body { padding: 16px; }

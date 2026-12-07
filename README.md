@@ -10,7 +10,7 @@ assets/css/styles.css   brand tokens live in :root at the top
 assets/js/app.js        builds the menu, prev/next links, colour values and contrast checks
 assets/logos/           SVG + PNG logo files (generated)
 assets/downloads/       dropcourse-logos.zip (generated)
-assets/fonts/           Geist and Inter Display (SIL Open Font License)
+assets/fonts/           Geist (SIL Open Font License)
 tools/                  logo generator (not deployed)
 ```
 
